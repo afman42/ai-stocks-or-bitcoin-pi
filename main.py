@@ -17,6 +17,8 @@ THE_LINE = (
 def main() -> None:
     """Assert the line length and write it exactly, with no trailing newline."""
     assert 1 <= len(THE_LINE) <= 180, f"line must be 1..180 chars, got {len(THE_LINE)}"
+    assert not any(ch in THE_LINE for ch in "\r\n"), "entry must be a single line"
+    assert THE_LINE == THE_LINE.strip(), "entry must not have edge whitespace"
 
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     os.makedirs(out_dir, exist_ok=True)
